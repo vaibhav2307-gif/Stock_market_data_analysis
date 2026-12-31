@@ -1,0 +1,11 @@
+# Day 1 baseline; dependency versions will be pinned after environment validation.
+pandas
+numpy
+matplotlib
+seaborn
+jupyterlab
+notebook
+yfinance
+sqlalchemy
+psycopg2-binary
+python-dotenv
