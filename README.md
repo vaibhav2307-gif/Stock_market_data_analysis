@@ -2,11 +2,11 @@
 
 An industry-oriented data analytics project to explore historical stock market prices, trading volume, returns, trends and volatility using Python, PostgreSQL and Power BI.
 
-> **Project status:** Day 1 of 15 — project definition and repository setup. Dataset collection and analysis have not started.
+> **Project status:** Day 2 of 15 — dataset downloader and source documentation committed. Raw CSV generation must be run locally and verified before Day 3.
 
 ## Problem Statement
 
-Raw historical stock market data does not directly explain price behaviour, trading activity, performance or volatility. This project will establish a reproducible workflow to collect, validate, analyse and visualise historical market data, turning it into clear analytical findings for financial and business reporting.
+Raw historical stock market data does not directly explain price behaviour, trading activity, performance or volatility. This project establishes a reproducible workflow to collect, validate, analyse and visualise historical market data, turning it into clear analytical findings for financial and business reporting.
 
 ## Objectives
 
@@ -31,14 +31,14 @@ Raw historical stock market data does not directly explain price behaviour, trad
 9. How did selected stocks compare with a suitable benchmark?
 10. What insights can be supported by the analysis?
 
-## Planned Technology Stack
+## Technology Stack
 
 Python, Pandas, NumPy, Matplotlib, Seaborn, Jupyter Notebook, PostgreSQL, Power BI/DAX, CSV/Excel, Git and GitHub.
 
 ## Project Architecture
 
-1. **Data sources:** Yahoo Finance (via yfinance), Kaggle, or Alpha Vantage where appropriate.
-2. **Raw storage:** Original downloaded CSV files in `data/raw/`.
+1. **Data source:** Yahoo Finance accessed through the third-party `yfinance` Python package.
+2. **Raw storage:** Provider observations in `data/raw/`.
 3. **Preparation:** Validation and cleaning with Python; cleaned outputs in `data/processed/`.
 4. **Analysis:** Python notebooks and PostgreSQL queries.
 5. **Visualisation:** Power BI data model, DAX measures and interactive dashboard.
@@ -56,24 +56,58 @@ Stock_market_data_analysis/
 ├── powerbi/
 │   └── dashboard_screenshots/
 ├── reports/
+│   ├── dataset_sources.md
+│   ├── business_insights.md
+│   └── recommendations.md
 ├── src/
+│   └── data_collection.py
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
+## Day 2: Dataset Collection
+
+Selected NSE-listed companies:
+
+| Company | Yahoo Finance symbol |
+|---|---|
+| Reliance Industries | `RELIANCE.NS` |
+| Tata Consultancy Services | `TCS.NS` |
+| HDFC Bank | `HDFCBANK.NS` |
+| Infosys | `INFY.NS` |
+| ICICI Bank | `ICICIBANK.NS` |
+
+The NIFTY 50 index (`^NSEI`) is collected separately as a benchmark, not as a sixth company. The downloader requests daily data from 2022-01-01 through the collection date. Yahoo's end-date parameter is exclusive.
+
+### Run the downloader
+
+From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python src/data_collection.py
+```
+
+Expected raw outputs (created after a successful local run):
+
+- `data/raw/stock_market_ohlcv_raw.csv` — combined five-company dataset.
+- `data/raw/RELIANCE_NS_raw.csv`, `TCS_NS_raw.csv`, `HDFCBANK_NS_raw.csv`, `INFY_NS_raw.csv`, `ICICIBANK_NS_raw.csv` — individual stock files.
+- `data/raw/nifty50_benchmark_raw.csv` — separate benchmark file.
+- `data/raw/download_metadata.json` — source, retrieval timestamp, date range and row count.
+
+Fields include Date, Stock Symbol, Company, Open, High, Low, Close, Adj Close and Volume. The script preserves raw observations and does not fill missing values or fabricate prices. See [dataset source notes](reports/dataset_sources.md).
+
+**Important:** `yfinance` is an unofficial third-party interface to Yahoo Finance, not endorsed by Yahoo. Review provider terms and use the data only within permitted terms. This project is for educational/personal analysis, not commercial redistribution.
+
 ## Data and Reproducibility
 
-No stock prices, returns or findings are fabricated. Dataset providers, symbols, date coverage, retrieval date and any adjustments will be documented when data collection begins. Raw source data will be kept separate from cleaned data. API credentials, if needed, must be stored in local environment variables and never committed.
-
-## How to Run
-
-Setup and execution instructions will be added as the Python, PostgreSQL and Power BI components are implemented. See `.env.example` for the planned environment-variable convention.
+Dataset provider, symbols, date coverage, retrieval timestamp and any adjustments are documented. Raw source data is kept separate from cleaned data. API credentials, if needed, must be stored in local environment variables and never committed.
 
 ## Limitations and Responsible Use
 
-This project is for historical data analysis and education. Market data may contain gaps, corporate-action adjustments, differing trading calendars or provider-specific limitations. Historical performance does not guarantee future results. The project does not provide buy/sell recommendations or investment advice.
+Market data may contain gaps, corporate-action adjustments, differing trading calendars or provider-specific limitations. Historical performance does not guarantee future results. This project does not provide buy/sell recommendations or investment advice.
 
 ## 15-Day Roadmap
 
@@ -98,7 +132,9 @@ This project is for historical data analysis and education. Market data may cont
 ## Project Progress
 
 - [x] Day 1: Define project scope, questions, architecture and repository structure.
-- [ ] Day 2–15: Pending.
+- [x] Day 2: Select stock universe, document data source and commit reproducible downloader.
+- [ ] Day 2 validation: Run downloader locally and verify raw CSV files.
+- [ ] Day 3–15: Pending.
 
 ---
 **Maintainer:** [vaibhav2307-gif](https://github.com/vaibhav2307-gif)
